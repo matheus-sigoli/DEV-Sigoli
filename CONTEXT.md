@@ -6,6 +6,8 @@ Documento vivo, criado na entrevista de 17/12/2026. Decisões difíceis de rever
 |---|---|
 | **Projeto para cliente** | Desenvolvido por Matheus para outra pessoa, com a marca e o conteúdo dela. Hoje: CT Design e uminternauta. |
 | **Projeto próprio** | Ideia de Matheus. Inclui o Joga Bonito, trabalho em grupo da UNIP, sempre com crédito ao grupo. |
+| **DEV.SIGOLI** | Marca principal, sempre em primeiro plano. |
+| **Criador de Sites** | Assinatura profissional que acompanha a marca, voltada a clientes. |
 | **Faixa** | Entrada de um projeto na abertura da página. |
 | **Painel** | Seção completa de um projeto, nas cores dele. |
 | **Detalhe** | Pequena peça dentro do painel, tirada do próprio projeto (dial, carimbo, placar). |

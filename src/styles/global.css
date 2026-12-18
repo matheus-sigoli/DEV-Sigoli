@@ -35,7 +35,9 @@ p { text-wrap: pretty; }
 
 /* Topo */
 .topo { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; height: var(--topo); padding: 0 var(--margem); background: var(--papel); }
-.marca { display: inline-flex; align-items: baseline; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; text-decoration: none; margin-right: auto; padding: 8px 0; }
+.marca { display: grid; gap: 1px; font-size: 1.3rem; text-decoration: none; margin-right: auto; padding: 8px 0; line-height: 1.1; }
+.marca-nome { display: inline-flex; align-items: baseline; font-weight: 800; letter-spacing: -0.02em; }
+.marca-cargo { font-size: 0.68em; font-weight: 550; color: var(--suave); white-space: nowrap; }
 .ponto { display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.12em; border-radius: 50%; background: var(--ponto); box-shadow: inset 0 0 0 1px rgb(16 17 20 / 0.18); transition: background-color 0.4s; }
 .topo nav { display: flex; gap: 26px; }
 .topo nav a { text-decoration: none; font-weight: 550; padding: 10px 0; }
@@ -103,7 +105,14 @@ h2 { font-size: clamp(2.4rem, 5.2vw, 4.75rem); letter-spacing: -0.04em; }
 .retrato { width: 100%; border-radius: 16px; background: #eff0f2; }
 .sobre-texto > p { max-width: 64ch; margin-top: 18px; }
 .sobre-texto > .sobre-chamada { font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.35; font-weight: 550; letter-spacing: -0.015em; margin-top: 28px; max-width: 34em; }
-.ferramentas { margin-top: 40px; display: grid; gap: 14px; }
+.sobre-texto > .sobre-cargo { margin-top: 14px; font-size: 1.15rem; font-weight: 650; }
+.sobre-texto h3 { margin-top: 48px; font-size: clamp(1.4rem, 2vw, 1.7rem); letter-spacing: -0.02em; }
+.compromissos { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; max-width: 760px; }
+.compromissos dt { font-weight: 700; }
+.compromissos dd { margin-top: 4px; color: var(--suave); }
+.sobre-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.sobre-texto > .sobre-acoes { margin-top: 44px; }
+.ferramentas { margin-top: 22px; display: grid; gap: 14px; }
 .ferramentas div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; }
 .ferramentas dt { font-weight: 700; }
 .ferramentas dd { color: var(--suave); }
@@ -140,6 +149,9 @@ legend, .campo { font-weight: 600; }
 .pagina-404 h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
 .pagina-404 p { margin-top: 22px; }
 
+@media (min-width: 900px) {
+  .retrato { position: sticky; top: calc(var(--topo) + 32px); }
+}
 @media (max-width: 899px) {
   .topo { gap: 16px; }
   .topo nav { display: none; }
@@ -156,6 +168,7 @@ legend, .campo { font-weight: 600; }
   .servico-pedir { justify-self: start; margin-top: 6px; }
   .processo-cena { order: -1; }
   .retrato { max-width: 320px; }
+  .compromissos { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .ferramentas div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media (max-width: 359px) { .botao-topo { display: none; } }

@@ -11,8 +11,8 @@ import retrato from "../assets/matheus-sigoli.jpg";
 const clientes = projetos.filter((p) => p.tipo === "cliente");
 const proprios = projetos.filter((p) => p.tipo === "proprio");
 const zap = linkWhatsapp("Olá, Matheus! Vi o seu portfólio e quero um orçamento.");
-const titulo = "DEV.SIGOLI | Matheus Sigoli, criador de sites em Osasco";
-const descricao = "Sites, lojas online, sistemas e mapas de dados feitos por Matheus Sigoli, de Osasco (SP). Veja nove projetos reais, com código aberto, e peça um orçamento pelo WhatsApp.";
+const titulo = "DEV.SIGOLI | Criador de Sites em Osasco, Matheus Sigoli";
+const descricao = "Criador de Sites em Osasco (SP): landing pages, lojas online, sistemas e mapas de dados por Matheus Sigoli. Veja nove projetos e peça um orçamento pelo WhatsApp.";
 const url = new URL("/", Astro.site).href;
 const og = new URL("/og.png", Astro.site).href;
 const retratoSeo = await getImage({ src: retrato, width: 480 });
@@ -21,7 +21,7 @@ const jsonLd = {
   "@type": "Person",
   name: contato.nome,
   alternateName: contato.marca,
-  jobTitle: "Desenvolvedor web",
+  jobTitle: "Criador de Sites e desenvolvedor web",
   url,
   image: new URL(retratoSeo.src, Astro.site).href,
   address: { "@type": "PostalAddress", addressLocality: "Osasco", addressRegion: "SP", addressCountry: "BR" },
@@ -65,7 +65,10 @@ const nomeDe = (id: string) => projetos.find((p) => p.id === id)!.nome;
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header class="topo">
-      <a class="marca" href="#inicio" aria-label="DEV.SIGOLI, início">DEV<span class="ponto" aria-hidden="true"></span>SIGOLI</a>
+      <a class="marca" href="#inicio" aria-label="DEV.SIGOLI, Criador de Sites, início">
+        <span class="marca-nome">DEV<span class="ponto" aria-hidden="true"></span>SIGOLI</span>
+        <span class="marca-cargo">Criador de Sites</span>
+      </a>
       <nav aria-label="Principal">
         <a href="#projetos">Projetos</a>
         <a href="#servicos">Serviços</a>
@@ -89,7 +92,7 @@ const nomeDe = (id: string) => projetos.find((p) => p.id === id)!.nome;
         <div class="abertura-texto">
           <h1 id="t-inicio">Sites, lojas e sistemas, <span>do zero ao ar.</span></h1>
           <div>
-            <p>Sou o Matheus Sigoli, desenvolvedor em Osasco. Desenho, programo e publico. Abaixo estão nove projetos meus, cada um com a cara dele.</p>
+            <p>Sou o Matheus Sigoli, Criador de Sites em Osasco. Desenho, programo e publico o seu projeto do começo ao fim. Abaixo estão nove trabalhos, cada um com identidade própria.</p>
             <p class="abertura-acoes">
               <a class="botao" href={zap} target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
               <a class="link" href="#projetos">Ver os projetos</a>
@@ -160,18 +163,36 @@ const nomeDe = (id: string) => projetos.find((p) => p.id === id)!.nome;
       <section class="sobre" id="sobre" aria-labelledby="t-sobre">
         <Image class="retrato" src={retrato} alt="Matheus Sigoli, de camisa polo preta, sorrindo de leve" widths={[320, 480]} sizes="(min-width: 900px) 400px, 70vw" />
         <div class="sobre-texto">
-          <h2 id="t-sobre">Quem faz</h2>
-          <p class="sobre-chamada">Sou o Matheus Sigoli, de Osasco, São Paulo. Estudo Análise e Desenvolvimento de Sistemas na UNIP e crio sites com o nome DEV.SIGOLI.</p>
-          <p>Cuido do projeto inteiro: organizo os dados, desenho as telas, escrevo os textos, programo, testo e publico. Quem me contrata fala direto com quem faz.</p>
-          <p>Muitos dos meus projetos nascem de assuntos que acompanho de perto. O futsal aparece no Stadium, time em que marquei 56 gols em campeonatos da Federação Paulista desde 2024. As eleições viraram o Sigoli.TSE. E as finanças, o minhaCPA e o MyGrana.</p>
-          <p>Meus projetos ficam com o código aberto no GitHub, quase sempre com as decisões escritas. Dá para conferir como cada um foi feito antes de falar comigo.</p>
-          <dl class="ferramentas">
-            <div><dt>Telas</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Lottie</dd></div>
-            <div><dt>Dados</dt><dd>Supabase, PostgreSQL, Node.js, scripts de coleta e mapas em SVG</dd></div>
-            <div><dt>Pagamentos</dt><dd>Mercado Pago, InfinitePay e pedido pelo WhatsApp</dd></div>
-            <div><dt>Publicação</dt><dd>Vercel, Cloudflare Workers, GitHub e GitHub Actions</dd></div>
-            <div><dt>Na faculdade</dt><dd>.NET, SQL Server, Flutter e Docker, em grupo</dd></div>
+          <h2 id="t-sobre">Matheus Sigoli</h2>
+          <p class="sobre-cargo">Criador de Sites e desenvolvedor web na DEV.SIGOLI</p>
+          <p class="sobre-chamada">Ajudo pessoas e negócios a ter um site com identidade própria, fácil de usar e pronto para receber clientes.</p>
+          <p>DEV.SIGOLI é o nome com que assino o meu trabalho, em Osasco, São Paulo. Desenvolvo landing pages, lojas online, sistemas com login e plataformas de dados, e conduzo cada projeto da primeira conversa à publicação.</p>
+          <p>Estudo Análise e Desenvolvimento de Sistemas na UNIP e levo essa formação para a prática. Os nove projetos desta página vão de um site de vendas para um estúdio de design a uma plataforma de mapas eleitorais com dados do Brasil e de outros 13 países.</p>
+
+          <h3>O que você encontra ao trabalhar comigo</h3>
+          <dl class="compromissos">
+            <div><dt>Atendimento direto</dt><dd>Você conversa com quem desenha, programa e publica o seu site, sem intermediários.</dd></div>
+            <div><dt>Identidade própria</dt><dd>O visual parte da sua marca e do seu público. Nesta página, nenhum projeto se parece com o outro.</dd></div>
+            <div><dt>Qualidade conferida</dt><dd>Antes de publicar, testo no computador e no celular, com atenção à leitura e à acessibilidade.</dd></div>
+            <div><dt>Dados protegidos</dt><dd>Segurança e LGPD entram desde o início. O site pede só os dados de que precisa.</dd></div>
           </dl>
+
+          <h3>Experiência que vem da prática</h3>
+          <p>Boa parte dos meus projetos trata de temas que conheço de perto, e isso aparece no resultado. No futsal, criei o site do Stadium, time em que marquei 56 gols em campeonatos da Federação Paulista desde 2024. Na política, transformei dados públicos em mapas no Sigoli.TSE. Em finanças, desenvolvi o minhaCPA, para estudo, e o MyGrana, para controle pessoal.</p>
+          <p>O código dos projetos está aberto no GitHub. Você pode conferir como eu trabalho antes mesmo de pedir um orçamento.</p>
+
+          <h3>Conhecimento técnico</h3>
+          <dl class="ferramentas">
+            <div><dt>Interfaces</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS e animações em Lottie</dd></div>
+            <div><dt>Dados</dt><dd>Supabase, PostgreSQL, Node.js, coleta automática de dados e mapas em SVG</dd></div>
+            <div><dt>Pagamentos</dt><dd>Mercado Pago, InfinitePay e pedidos pelo WhatsApp</dd></div>
+            <div><dt>Publicação</dt><dd>Vercel, Cloudflare Workers, GitHub e GitHub Actions</dd></div>
+            <div><dt>Na graduação</dt><dd>.NET, SQL Server, Flutter e Docker, em projeto de grupo</dd></div>
+          </dl>
+          <p class="sobre-acoes">
+            <a class="botao" href={zap} target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+            <a class="link" href={contato.github} target="_blank" rel="noopener">Conferir o código no GitHub</a>
+          </p>
         </div>
       </section>
 
@@ -209,7 +230,7 @@ const nomeDe = (id: string) => projetos.find((p) => p.id === id)!.nome;
 
     <footer class="rodape">
       <p class="rodape-marca" aria-hidden="true">DEV<span class="ponto"></span>SIGOLI</p>
-      <p>© 2026 Matheus Sigoli, Osasco, SP. <a class="link" href="https://github.com/matheus-sigoli/DEV-Sigoli" target="_blank" rel="noopener">Código deste site</a></p>
+      <p>© 2026 DEV.SIGOLI, por Matheus Sigoli, Criador de Sites em Osasco, SP. <a class="link" href="https://github.com/matheus-sigoli/DEV-Sigoli" target="_blank" rel="noopener">Código deste site</a></p>
     </footer>
     <script src="../scripts/site.ts"></script>
   </body>
