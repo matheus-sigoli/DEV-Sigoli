@@ -1,0 +1,99 @@
+---
+/** O detalhe próprio de cada projeto: um pedaço do mundo dele, refeito em HTML e CSS. */
+import type { Projeto } from "../data/projetos";
+const { id } = Astro.props as { id: Projeto["id"] };
+const anos = Array.from({ length: 41 }, (_, i) => 1980 + i);
+---
+{id === "ct" && (
+  <div class="d-ct">
+    <p class="d-rotulo">A mensagem que o Caio recebe</p>
+    <p class="d-ct-balao">
+      Olá, Caio! Vim pelo site da CT Design.<br /><br />
+      <b>Quero:</b> Arte avulsa (R$ 45,00)<br />
+      <b>Tipo de arte:</b> Pré-jogo (Matchday)<br />
+      <b>Formato:</b> Feed (1080 × 1350)
+    </p>
+  </div>
+)}
+{id === "umi" && (
+  <div class="d-umi">
+    <p class="d-rotulo">Dial do tempo</p>
+    <svg viewBox="0 0 420 92" role="img" aria-label="Régua de anos de 1980 a 2020, parada em 1989">
+      {anos.map((a, i) => (
+        <line x1={10 + i * 10} x2={10 + i * 10} y1={a % 10 === 0 ? 34 : 44} y2="62" stroke="currentColor" stroke-width="2" opacity={a % 10 === 0 ? 1 : 0.45} />
+      ))}
+      {[1980, 1990, 2000, 2010, 2020].map((a, i) => (
+        <text x={10 + i * 100} y="84" text-anchor={i === 0 ? "start" : i === 4 ? "end" : "middle"} fill="currentColor" font-size="15">{a}</text>
+      ))}
+      <g class="d-umi-ponteiro">
+        <line x1="100" x2="100" y1="24" y2="66" stroke="var(--destaque)" stroke-width="4" stroke-linecap="round" />
+        <text x="100" y="16" text-anchor="middle" fill="var(--destaque)" font-size="19" font-weight="700">1989</text>
+      </g>
+    </svg>
+  </div>
+)}
+{id === "tse" && (
+  <div class="d-tse">
+    <p class="d-rotulo">Até onde o mapa aproxima</p>
+    <ol>
+      <li>Brasil</li><li>Estado</li><li>Município</li><li>Zona</li><li>Bairro</li><li>Local de votação</li>
+    </ol>
+  </div>
+)}
+{id === "cpa" && (
+  <div class="d-cpa">
+    <p class="d-rotulo">Peso de cada módulo na prova</p>
+    <ol>
+      <li><span class="m20"></span>20%</li>
+      <li><span class="m40"></span>40%</li>
+      <li><span class="m30"></span>30%</li>
+      <li><span class="m10"></span>10%</li>
+    </ol>
+  </div>
+)}
+{id === "stadium" && (
+  <div class="d-stadium">
+    <p class="d-rotulo">Lido das súmulas, de 2024 a 03/12/2026</p>
+    <dl>
+      <div><dt>jogos</dt><dd>274</dd></div>
+      <div><dt>vitórias</dt><dd>141</dd></div>
+      <div><dt>gols</dt><dd>945</dd></div>
+    </dl>
+  </div>
+)}
+{id === "ms" && (
+  <div class="d-ms">
+    <p class="d-rotulo">Antes de embalar</p>
+    <div class="d-ms-linha">
+      <ul><li>Costura</li><li>Tamanho</li><li>Etiqueta</li></ul>
+      <p class="d-ms-carimbo">CONFERIDO</p>
+    </div>
+  </div>
+)}
+{id === "joga" && (
+  <div class="d-joga">
+    <p class="d-rotulo">Parte dos testes que rodam a cada envio</p>
+    <dl>
+      <div><dt>unitários</dt><dd>104</dd></div>
+      <div><dt>no navegador</dt><dd>32</dd></div>
+      <div><dt>no aplicativo</dt><dd>26</dd></div>
+      <div><dt>com SQL Server</dt><dd>9</dd></div>
+    </dl>
+  </div>
+)}
+{id === "lofs" && (
+  <div class="d-lofs">
+    <p class="d-rotulo">Quem pode o quê</p>
+    <dl>
+      <div><dt>Torcedor</dt><dd>Segue equipes e campeonatos</dd></div>
+      <div><dt>Mesário</dt><dd>Lança gols e cartões, só na partida dele e só ao vivo</dd></div>
+      <div><dt>Administrador</dt><dd>Cria campeonatos, inscrições e tabelas</dd></div>
+    </dl>
+  </div>
+)}
+{id === "grana" && (
+  <div class="d-grana">
+    <p class="d-rotulo">Como o patrimônio é calculado</p>
+    <p class="d-grana-conta"><span>contas</span> <i>+</i> <span>investimentos</span> <i>−</i> <span>cartões</span></p>
+  </div>
+)}

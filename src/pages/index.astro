@@ -1,0 +1,216 @@
+---
+import { Image, getImage } from "astro:assets";
+import "@fontsource-variable/schibsted-grotesk";
+import "../styles/global.css";
+import "../styles/projetos.css";
+import Projeto from "../components/Projeto.astro";
+import { projetos } from "../data/projetos";
+import { contato, linkWhatsapp } from "../data/contato";
+import retrato from "../assets/matheus-sigoli.jpg";
+
+const clientes = projetos.filter((p) => p.tipo === "cliente");
+const proprios = projetos.filter((p) => p.tipo === "proprio");
+const zap = linkWhatsapp("Olá, Matheus! Vi o seu portfólio e quero um orçamento.");
+const titulo = "DEV.SIGOLI | Matheus Sigoli, criador de sites em Osasco";
+const descricao = "Sites, lojas online, sistemas e mapas de dados feitos por Matheus Sigoli, de Osasco (SP). Veja nove projetos reais, com código aberto, e peça um orçamento pelo WhatsApp.";
+const url = new URL("/", Astro.site).href;
+const og = new URL("/og.png", Astro.site).href;
+const retratoSeo = await getImage({ src: retrato, width: 480 });
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: contato.nome,
+  alternateName: contato.marca,
+  jobTitle: "Desenvolvedor web",
+  url,
+  image: new URL(retratoSeo.src, Astro.site).href,
+  address: { "@type": "PostalAddress", addressLocality: "Osasco", addressRegion: "SP", addressCountry: "BR" },
+  sameAs: [contato.github, contato.instagram, contato.linkedin],
+};
+const servicos = [
+  { id: "Landing page ou site", nome: "Landing pages e sites", texto: "Para apresentar o seu trabalho e levar a pessoa até o contato. Com textos, formulário ou WhatsApp, e pronto para o celular.", ex: ["ct", "stadium"] },
+  { id: "Loja online", nome: "Lojas online", texto: "Catálogo, carrinho e pagamento por Pix, cartão ou pedido no WhatsApp. Você cuida de produtos e pedidos em um painel seu.", ex: ["ms", "joga"] },
+  { id: "Sistema com login", nome: "Sistemas com login e painel", texto: "Para alunos, clientes ou equipe. Cada pessoa entra com a conta dela e vê só o que deve ver.", ex: ["cpa", "lofs", "grana"] },
+  { id: "Mapa ou dados", nome: "Mapas e dados", texto: "Planilhas, PDFs e bases públicas viram mapas e páginas que qualquer pessoa entende.", ex: ["tse", "umi"] },
+];
+const passos = [
+  { nome: "Conversa", texto: "Você me conta pelo WhatsApp o que precisa, para quem é e o que já tem pronto. Eu pergunto bastante: é aqui que se evita retrabalho." },
+  { nome: "Desenho", texto: "Defino páginas, textos e visual a partir da sua marca. Cada projeto desta página tem uma cara diferente por esse motivo." },
+  { nome: "Código", texto: "Construo, testo no computador e no celular e reviso a segurança e o cuidado com dados pessoais antes de publicar." },
+  { nome: "No ar", texto: "Publico na Vercel ou na Cloudflare e deixo os pontos que mudam, como preços e contatos, fáceis de editar." },
+];
+const nomeDe = (id: string) => projetos.find((p) => p.id === id)!.nome;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="#inicio" aria-label="DEV.SIGOLI, início">DEV<span class="ponto" aria-hidden="true"></span>SIGOLI</a>
+      <nav aria-label="Principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="botao botao-topo" href={zap} target="_blank" rel="noopener">Orçamento</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <div>
+          <a href="#projetos">Projetos</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </details>
+    </header>
+
+    <main id="conteudo">
+      <section class="abertura" id="inicio" aria-labelledby="t-inicio">
+        <div class="abertura-texto">
+          <h1 id="t-inicio">Sites, lojas e sistemas, <span>do zero ao ar.</span></h1>
+          <div>
+            <p>Sou o Matheus Sigoli, desenvolvedor em Osasco. Desenho, programo e publico. Abaixo estão nove projetos meus, cada um com a cara dele.</p>
+            <p class="abertura-acoes">
+              <a class="botao" href={zap} target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+              <a class="link" href="#projetos">Ver os projetos</a>
+            </p>
+          </div>
+        </div>
+        <ul class="faixas" aria-label="Os nove projetos">
+          {projetos.map((p, i) => (
+            <li class:list={["faixa", `p-${p.id}`, { aberta: i === 0 }]}>
+              <a href={`#${p.id}`}>
+                <span class="faixa-nome projeto-nome">{p.nome}</span>
+                <span class:list={["faixa-tela", { "faixa-escudo": p.layout === "marca" }]}>
+                  <Image src={p.capa ?? p.tela} alt="" width={960} loading="eager" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="projetos" aria-labelledby="t-clientes">
+        <div class="grupo">
+          <h2 id="t-clientes">Para clientes</h2>
+          <p>Projetos que desenvolvi para outras pessoas, com a marca e o conteúdo delas.</p>
+        </div>
+        {clientes.map((p) => <Projeto p={p} />)}
+      </section>
+
+      <section id="proprios" aria-labelledby="t-proprios">
+        <div class="grupo">
+          <h2 id="t-proprios">Projetos próprios</h2>
+          <p>Ideias minhas, do primeiro rascunho à publicação, e um trabalho de faculdade feito em grupo.</p>
+        </div>
+        {proprios.map((p) => <Projeto p={p} />)}
+      </section>
+
+      <section class="servicos" id="servicos" aria-labelledby="t-servicos">
+        <h2 id="t-servicos">O que posso fazer por você</h2>
+        <ul>
+          {servicos.map((s) => (
+            <li>
+              <h3>{s.nome}</h3>
+              <div>
+                <p>{s.texto}</p>
+                <p class="servico-ex">Veja em {s.ex.map((id, i) => (<>{i > 0 && (i === s.ex.length - 1 ? " e " : ", ")}<a class="link" href={`#${id}`}>{nomeDe(id)}</a></>))}</p>
+              </div>
+              <a class="servico-pedir" href="#contato" data-servico={s.id}>Pedir<span class="so-leitor"> orçamento de {s.nome}</span></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="processo" aria-labelledby="t-processo">
+        <div class="processo-texto">
+          <h2 id="t-processo">Como um site nasce aqui</h2>
+          <ol>
+            {passos.map((p, i) => (
+              <li class:list={[{ atual: i === 3 }]}>
+                <h3><button type="button" data-passo={i} aria-pressed={i === 3 ? "true" : "false"}>{p.nome}</button></h3>
+                <p>{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="processo-cena" id="cena" role="img" aria-label="Animação: uma conversa vira o rascunho de uma página, ganha cor e vai ao ar"></div>
+      </section>
+
+      <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+        <Image class="retrato" src={retrato} alt="Matheus Sigoli, de camisa polo preta, sorrindo de leve" widths={[320, 480]} sizes="(min-width: 900px) 400px, 70vw" />
+        <div class="sobre-texto">
+          <h2 id="t-sobre">Quem faz</h2>
+          <p class="sobre-chamada">Sou o Matheus Sigoli, de Osasco, São Paulo. Estudo Análise e Desenvolvimento de Sistemas na UNIP e crio sites com o nome DEV.SIGOLI.</p>
+          <p>Cuido do projeto inteiro: organizo os dados, desenho as telas, escrevo os textos, programo, testo e publico. Quem me contrata fala direto com quem faz.</p>
+          <p>Muitos dos meus projetos nascem de assuntos que acompanho de perto. O futsal aparece no Stadium, time em que marquei 56 gols em campeonatos da Federação Paulista desde 2024. As eleições viraram o Sigoli.TSE. E as finanças, o minhaCPA e o MyGrana.</p>
+          <p>Meus projetos ficam com o código aberto no GitHub, quase sempre com as decisões escritas. Dá para conferir como cada um foi feito antes de falar comigo.</p>
+          <dl class="ferramentas">
+            <div><dt>Telas</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Lottie</dd></div>
+            <div><dt>Dados</dt><dd>Supabase, PostgreSQL, Node.js, scripts de coleta e mapas em SVG</dd></div>
+            <div><dt>Pagamentos</dt><dd>Mercado Pago, InfinitePay e pedido pelo WhatsApp</dd></div>
+            <div><dt>Publicação</dt><dd>Vercel, Cloudflare Workers, GitHub e GitHub Actions</dd></div>
+            <div><dt>Na faculdade</dt><dd>.NET, SQL Server, Flutter e Docker, em grupo</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="contato" id="contato" aria-labelledby="t-contato">
+        <div class="contato-texto">
+          <h2 id="t-contato">Conte o que você quer criar</h2>
+          <p>Preencha e o WhatsApp abre com a mensagem pronta. Se preferir, me chame direto por aqui:</p>
+          <ul class="redes">
+            <li><a href={zap} target="_blank" rel="noopener"><span>WhatsApp</span> {contato.whatsappVisivel}</a></li>
+            <li><a href={contato.instagram} target="_blank" rel="noopener"><span>Instagram</span> {contato.instagramVisivel}</a></li>
+            <li><a href={contato.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span> Matheus Sigoli</a></li>
+            <li><a href={contato.github} target="_blank" rel="noopener"><span>GitHub</span> matheus-sigoli</a></li>
+          </ul>
+        </div>
+        <form id="pedido" action={`https://wa.me/${contato.whatsapp}`} method="get" target="_blank" data-whatsapp={contato.whatsapp}>
+          <fieldset>
+            <legend>O que você precisa?</legend>
+            <div class="opcoes">
+              {[...servicos.map((s) => s.id), "Ainda não sei"].map((s, i) => (
+                <label><input type="radio" name="tipo" value={s} checked={i === 0} /><span>{s}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <label class="campo">Seu nome
+            <input type="text" name="nome" autocomplete="name" maxlength="60" />
+          </label>
+          <label class="campo">Sobre o projeto
+            <textarea name="text" rows="4" maxlength="500" placeholder="Para quem é, o que precisa ter, quando quer no ar"></textarea>
+          </label>
+          <button class="botao" type="submit">Abrir no WhatsApp</button>
+          <p class="nota">O site não guarda nada do que você escreve e não usa cookies. O texto só vai para a mensagem, que você revisa antes de enviar.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p class="rodape-marca" aria-hidden="true">DEV<span class="ponto"></span>SIGOLI</p>
+      <p>© 2026 Matheus Sigoli, Osasco, SP. <a class="link" href="https://github.com/matheus-sigoli/DEV-Sigoli" target="_blank" rel="noopener">Código deste site</a></p>
+    </footer>
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

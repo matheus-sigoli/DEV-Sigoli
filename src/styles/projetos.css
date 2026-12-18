@@ -1,0 +1,120 @@
+/* Fontes: cada nome aparece na letra usada pelo próprio site (subconjuntos só com as letras do nome). */
+@font-face { font-family: "n-ct"; src: url("/fontes/ct.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "n-umi"; src: url("/fontes/umi.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "n-tse"; src: url("/fontes/tse.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "n-cpa"; src: url("/fontes/cpa.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "n-stadium"; src: url("/fontes/stadium.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "n-ms"; src: url("/fontes/ms.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "n-joga"; src: url("/fontes/joga.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "n-lofs"; src: url("/fontes/lofs.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "n-grana"; src: url("/fontes/grana.woff2") format("woff2"); font-display: swap; }
+.p-ct { --fundo: #3dff7a; --texto: #06140b; --fraco: #06140b; --destaque: #06301a; --botao: #06140b; --botao-texto: #ffffff; --letra: "n-ct"; }
+.topo[data-projeto="ct"] { --ponto: #3dff7a; }
+.p-umi { --fundo: #101b26; --texto: #f1e9d8; --fraco: #b9c2cb; --destaque: #f3b33d; --botao: #f3b33d; --botao-texto: #101b26; --letra: "n-umi"; }
+.topo[data-projeto="umi"] { --ponto: #f3b33d; }
+.p-tse { --fundo: #2b2e35; --texto: #eeeff1; --fraco: #b7bcc5; --destaque: #4ccb83; --botao: #4ccb83; --botao-texto: #0c1c13; --letra: "n-tse"; }
+.topo[data-projeto="tse"] { --ponto: #4ccb83; }
+.p-cpa { --fundo: #8fd3fe; --texto: #0a0b0d; --fraco: #0a0b0d; --destaque: #0a0b0d; --botao: #0a0b0d; --botao-texto: #ffffff; --letra: "n-cpa"; }
+.topo[data-projeto="cpa"] { --ponto: #8fd3fe; }
+.p-stadium { --fundo: #ffeb00; --texto: #000000; --fraco: #000000; --destaque: #000000; --botao: #000000; --botao-texto: #ffeb00; --letra: "n-stadium"; }
+.topo[data-projeto="stadium"] { --ponto: #ffeb00; }
+.p-ms { --fundo: #07160f; --texto: #eef5ee; --fraco: #a9c1b0; --destaque: #ffd21f; --botao: #ffd21f; --botao-texto: #2a2200; --letra: "n-ms"; }
+.topo[data-projeto="ms"] { --ponto: #ffd21f; }
+.p-joga { --fundo: #0f5c2c; --texto: #ffffff; --fraco: #d5e8da; --destaque: #fdc912; --botao: #fdc912; --botao-texto: #14210f; --letra: "n-joga"; }
+.topo[data-projeto="joga"] { --ponto: #0f5c2c; }
+.p-lofs { --fundo: #eef3ee; --texto: #0d2419; --fraco: #3c5546; --destaque: #c42b31; --botao: #0d2419; --botao-texto: #ffffff; --letra: "n-lofs"; }
+.topo[data-projeto="lofs"] { --ponto: #c42b31; }
+.p-grana { --fundo: #f6c343; --texto: #0f1b17; --fraco: #0f1b17; --destaque: #0e4d3a; --botao: #0f1b17; --botao-texto: #ffffff; --letra: "n-grana"; }
+.topo[data-projeto="grana"] { --ponto: #f6c343; }
+
+.projeto-nome { font-family: var(--letra), var(--fonte); font-weight: 400; font-synthesis: none; letter-spacing: -0.02em; }
+.p-stadium .projeto-nome { text-transform: uppercase; letter-spacing: 0; }
+.p-ms .projeto-nome, .p-joga .projeto-nome { text-transform: uppercase; letter-spacing: 0; }
+
+.projeto { background: var(--fundo); color: var(--texto); padding: clamp(56px, 7vw, 112px) max(var(--margem), calc((100vw - var(--largura)) / 2)); display: grid; gap: clamp(36px, 4.5vw, 72px); }
+.projeto .projeto-nome { font-size: clamp(3.6rem, 10vw, 9.5rem); line-height: 0.92; }
+.projeto.p-umi .projeto-nome, .projeto.p-tse .projeto-nome { font-size: clamp(2.7rem, 8vw, 7.5rem); }
+.projeto-resumo { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 14px; text-wrap: balance; }
+.projeto-intro { max-width: 58ch; }
+.projeto-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 24px; }
+.projeto-aviso { margin-top: 18px; font-weight: 600; }
+.projeto-telas { position: relative; }
+.tela { width: 100%; border-radius: 12px; }
+.tela-celular { position: absolute; right: clamp(12px, 3vw, 48px); bottom: -28px; width: clamp(92px, 16vw, 220px); border-radius: clamp(12px, 1.8vw, 24px); border: clamp(4px, 0.6vw, 8px) solid #000; }
+.projeto-base { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 104px); align-items: start; }
+.projeto-feito { display: grid; gap: 12px; }
+.projeto-feito li { position: relative; padding-left: 24px; }
+.projeto-feito li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: var(--destaque); }
+.projeto-tec { margin-top: 22px; color: var(--fraco); }
+.projeto-credito { margin-top: 10px; color: var(--fraco); }
+.d-rotulo { font-weight: 650; margin-bottom: 16px; }
+
+/* Amplo: nome e texto no alto, tela de ponta a ponta. */
+.l-amplo .projeto-topo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px clamp(32px, 5vw, 88px); align-items: end; }
+
+/* Lado e invertido: tela de um lado, texto do outro; a base fecha embaixo. */
+@media (min-width: 900px) {
+  .l-lado, .l-invertido { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; column-gap: clamp(40px, 5vw, 88px); }
+  .l-invertido { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .l-lado .projeto-nome, .l-invertido .projeto-nome { grid-column: 1 / -1; }
+  .l-lado .projeto-topo, .l-invertido .projeto-topo { display: contents; }
+  .l-lado .projeto-intro, .l-lado .projeto-telas, .l-invertido .projeto-intro, .l-invertido .projeto-telas { grid-row: 2; }
+  .l-invertido .projeto-telas { grid-column: 1; }
+  .l-invertido .projeto-intro { grid-column: 2; }
+  .l-lado .projeto-base, .l-invertido .projeto-base { grid-column: 1 / -1; }
+  .l-marca { grid-template-columns: minmax(0, 1fr) 320px; align-items: center; }
+  .l-marca .projeto-base { grid-column: 1 / -1; }
+}
+.l-marca .projeto-nome { margin-bottom: 28px; }
+.l-marca .projeto-telas { max-width: 320px; }
+.l-marca .tela { border-radius: 0; }
+
+/* Telas claras ou da mesma cor do painel pedem um limite. */
+.p-stadium .tela { border: clamp(6px, 0.9vw, 14px) solid #000; border-radius: 16px; }
+.p-umi .tela, .p-ms .tela { border: 1px solid rgb(255 255 255 / 0.18); }
+
+/* Detalhes */
+.d-ct-balao { max-width: 400px; background: #06140b; color: #fff; padding: 18px 20px; border-radius: 18px 18px 18px 4px; font-size: 1rem; }
+.d-umi svg { width: 100%; max-width: 520px; overflow: visible; font-family: var(--fonte); }
+.d-tse ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.d-tse li { color: var(--texto); }
+.d-tse li:nth-child(1) { font-size: 3.3rem; } .d-tse li:nth-child(2) { font-size: 2.7rem; } .d-tse li:nth-child(3) { font-size: 2.15rem; }
+.d-tse li:nth-child(4) { font-size: 1.7rem; } .d-tse li:nth-child(5) { font-size: 1.35rem; } .d-tse li:nth-child(6) { font-size: 1.1rem; color: var(--destaque); }
+.d-cpa ol { display: flex; align-items: end; gap: 14px; font-weight: 700; font-size: 1.2rem; }
+.d-cpa li { flex: 0 1 84px; }
+.d-cpa span { display: block; background: #0a0b0d; margin-bottom: 8px; }
+.m10 { height: 34px; } .m20 { height: 68px; } .m30 { height: 102px; } .m40 { height: 136px; }
+.d-stadium dl, .d-joga dl { display: flex; flex-wrap: wrap; gap: 18px 36px; }
+.d-stadium dl div, .d-joga dl div { display: flex; flex-direction: column-reverse; }
+.d-stadium dd, .d-joga dd { font-weight: 800; font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.d-joga dd { color: var(--destaque); }
+.d-ms-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
+.d-ms ul { display: grid; gap: 4px; font-size: 1.2rem; font-weight: 600; }
+.d-ms-carimbo { font-family: "n-ms"; color: #4fc577; border: 4px solid; border-radius: 8px; padding: 6px 16px; font-size: 2.6rem; line-height: 1.05; transform: rotate(-9deg); }
+.d-lofs dl { display: grid; gap: 14px; }
+.d-lofs dl div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; }
+.d-lofs dt { font-weight: 700; color: #a32027; }
+.d-grana-conta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; }
+.d-grana-conta i { font-style: normal; color: #0e4d3a; }
+
+@media (max-width: 899px) {
+  .l-amplo .projeto-topo, .projeto-base { grid-template-columns: minmax(0, 1fr); }
+  .projeto-topo { display: grid; gap: 24px; }
+  .projeto-ficha { order: -1; }
+  .tela-celular { bottom: -36px; }
+  .l-amplo .projeto-base, .l-invertido .projeto-base { margin-top: 12px; }
+  .l-marca .projeto-telas { max-width: 200px; }
+  .d-lofs dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* Movimento só onde explica: o ponteiro chega ao ano e o carimbo bate. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .d-umi-ponteiro { animation: girar linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    .d-ms-carimbo { animation: carimbar ease-in both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
+    .d-cpa span { transform-origin: bottom; animation: subir linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+  }
+}
+@keyframes girar { from { transform: translateX(310px); } }
+@keyframes carimbar { from { transform: rotate(4deg) scale(1.5); } }
+@keyframes subir { from { transform: scaleY(0.15); } }

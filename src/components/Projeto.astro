@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import type { Projeto } from "../data/projetos";
+import Detalhe from "./Detalhe.astro";
+const { p } = Astro.props as { p: Projeto };
+const larga = p.layout === "amplo";
+---
+<article id={p.id} class:list={["projeto", `p-${p.id}`, `l-${p.layout}`]} aria-labelledby={`t-${p.id}`} data-projeto={p.id}>
+  <header class="projeto-topo">
+    <h3 id={`t-${p.id}`} class="projeto-nome">{p.nome}</h3>
+    <div class="projeto-intro">
+      <p class="projeto-resumo">{p.resumo}</p>
+      <p>{p.descricao}</p>
+      <p class="projeto-links">
+        {p.site && <a class="botao" href={p.site} target="_blank" rel="noopener">Abrir o site<span class="so-leitor"> {p.nome} (nova aba)</span></a>}
+        <a class={p.site ? "link" : "botao"} href={p.codigo} target="_blank" rel="noopener">Ver o código<span class="so-leitor"> de {p.nome} no GitHub (nova aba)</span></a>
+      </p>
+      {p.aviso && <p class="projeto-aviso">{p.aviso}</p>}
+    </div>
+  </header>
+  <figure class="projeto-telas">
+    <Image class="tela" src={p.tela} alt={p.telaAlt}
+      widths={p.layout === "marca" ? [320, 640] : [480, 800, 1200, 1800]}
+      sizes={larga ? "(min-width: 1360px) 1280px, 94vw" : p.layout === "marca" ? "320px" : "(min-width: 900px) 56vw, 94vw"} />
+    {p.celular && <Image class="tela-celular" src={p.celular} alt={`${p.nome} aberto no celular`} widths={[240, 480]} sizes="(min-width: 900px) 220px, 28vw" />}
+  </figure>
+  <div class="projeto-base">
+    <div class="projeto-detalhe"><Detalhe id={p.id} /></div>
+    <div class="projeto-ficha">
+      <ul class="projeto-feito">{p.feito.map((f) => <li>{f}</li>)}</ul>
+      <p class="projeto-tec"><span class="so-leitor">Tecnologias: </span>{p.tecnologias.join(", ")}</p>
+      {p.credito && <p class="projeto-credito">{p.credito}</p>}
+    </div>
+  </div>
+</article>
